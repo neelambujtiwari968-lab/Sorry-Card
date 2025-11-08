@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I'm Sorry — A Little Romance</title>
+  <style>
+    /* ---------- Color system (yellow family) ---------- */
+    :root{
+      --yellow-50: #fff8e1;
+      --yellow-100: #ffecb3;
+      --yellow-200: #ffd54f;
+      --yellow-300: #ffca28;
+      --yellow-400: #ffc107;
+      --accent: #ff7043; /* soft coral for contrast */
+      --text: #3b2f2f;
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    /* ---------- Reset & base ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{
+      background: radial-gradient(1200px 600px at 10% 20%, var(--yellow-50), transparent 20%),
+                  radial-gradient(1000px 500px at 90% 80%, var(--yellow-100), transparent 18%),
+                  linear-gradient(180deg, #fffaf0 0%, var(--yellow-50) 50%, #fffde7 100%);
+      color:var(--text);
+      display:flex;align-items:center;justify-content:center;padding:3rem;
+      overflow:hidden;
+    }
+
+    /* ---------- Romantic floating divs (soft blocks) ---------- */
+    .ambient-wrap{position:absolute;inset:0;pointer-events:none}
+    .blob{
+      position:absolute;border-radius:20px;filter:blur(22px);opacity:0.55;transform:rotate(-8deg);
+      box-shadow:0 20px 60px rgba(0,0,0,0.06);
+      mix-blend-mode:soft-light;
+    }
+    .blob.a{width:420px;height:260px;left:6%;top:10%;background:linear-gradient(120deg,var(--yellow-200),var(--yellow-400));animation:float 10s ease-in-out infinite}
+    .blob.b{width:300px;height:200px;right:8%;bottom:6%;background:linear-gradient(120deg,var(--yellow-100),#fff176);animation:float 12s ease-in-out infinite;animation-delay:2s}
+    .blob.c{width:220px;height:220px;left:30%;bottom:15%;background:linear-gradient(120deg,var(--yellow-50),var(--yellow-200));animation:float 8s ease-in-out infinite;animation-delay:1s}
+
+    @keyframes float{0%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(-6deg)}100%{transform:translateY(0) rotate(-8deg)}}
+
+    /* ---------- Heart particles ---------- */
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .heart{
+      position:absolute;width:24px;height:24px;transform-origin:center bottom;opacity:0;display:block;
+      will-change:transform,opacity;
+    }
+    .heart:before,.heart:after{content:'';position:absolute;width:12px;height:18px;background:var(--accent);border-radius:12px 12px 0 0;transform-origin:center bottom}
+    .heart:before{left:6px;transform:rotate(-45deg)}
+    .heart:after{left:0;transform:rotate(45deg)}
+
+    /* ---------- Card / main content ---------- */
+    .card{
+      position:relative;z-index:10;max-width:900px;width:100%;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.82));border-radius:28px;padding:48px;box-shadow:0 30px 80px rgba(34,20,6,0.12);backdrop-filter: blur(6px);
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center; overflow:hidden; flex-wrap:wrap;
+    }
+
+    @media (max-width:840px){.card{grid-template-columns:1fr;padding:28px} .card .side{display:none}}
+
+    h1{margin:0;font-size:clamp(28px,4.5vw,40px);line-height:1.02;color:#5a3e2b}
+    p.lead{margin:16px 0 24px;font-size:1.05rem;color:#6b4f3c}
+
+    .typewriter{font-weight:600;font-size:1.12rem}
+
+    /* ---------- Buttons ---------- */
+    .controls{display:flex;gap:12px;align-items:center}
+    .btn{appearance:none;border:0;padding:12px 20px;border-radius:12px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,0.08)}
+    .btn.primary{background:linear-gradient(90deg,var(--yellow-300),var(--yellow-400));}
+    .btn.ghost{background:transparent;border:1px solid rgba(90,60,40,0.08)}
+    .btn.primary:active{transform:translateY(1px)}
+
+    /* ---------- Side artwork ---------- */
+    .side{height:100%;display:flex;align-items:center;justify-content:center}
+    .romantic-box{width:360px;height:360px;border-radius:24px;background:linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,240,0.3));display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+    .paper-heart{width:200px;height:200px;background:radial-gradient(circle at 30% 25%,#fff3e0,#ffe0b2);border-radius:20px;display:grid;place-items:center;transform:rotate(-6deg);box-shadow:0 14px 40px rgba(255,150,50,0.08)}
+    .paper-heart:before{content:'❤';font-size:92px;color:var(--accent);filter:drop-shadow(0 6px 18px rgba(255,112,67,0.16));}
+
+    /* ---------- Floating small hearts inside paper ---------- */
+    .tiny-heart{position:absolute;width:18px;height:18px;left:16%;top:12%;opacity:0.9}
+
+    /* ---------- Animations ---------- */
+    .paper-heart{animation:pop 1s cubic-bezier(.2,.9,.18,1) both}
+    @keyframes pop{0%{transform:scale(.85) rotate(-6deg)}60%{transform:scale(1.02) rotate(-4deg)}100%{transform:scale(1) rotate(-6deg)}}
+
+    /* ---------- Footer small note ---------- */
+    .note{font-size:.9rem;color:#7a5b46;margin-top:12px}
+
+    /* ---------- Polished small touches ---------- */
+    .shadow-row{display:flex;gap:12px;margin-top:18px}
+    .pill{padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:600}
+
+    /* typing cursor */
+    .cursor{display:inline-block;width:10px;height:18px;background:linear-gradient(90deg,#5a3e2b,#e65);margin-left:6px;vertical-align:middle;animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}    
+  </style>
+</head>
+<body>
+  <div class="ambient-wrap">
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+    <div class="blob c"></div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card" role="main" aria-labelledby="sorryTitle">
+    <section>
+      <h1 id="sorryTitle">Kiase ho Baccha 🙂</h1>
+      <p class="lead">Mai janta hu aap naraz ho — Our mai aapse maafi chahta hu aapko aisa feel karwaane ke liye . But i promise main sab theek kar dunga</p>
+
+      <div class="typewriter" id="typewriter"> </div><span class="cursor" id="cursor"></span>
+
+      <div class="shadow-row">
+        <div class="pill">Handwritten message</div>
+        <div class="pill">Warm hug</div>
+        <div class="pill">Promise to listen</div>
+      </div>
+
+      <div class="controls" style="margin-top:22px">
+        <button class="btn primary" id="sorryBtn">Say Sorry ❤️</button>
+        <button class="btn ghost" id="resetBtn">Reset</button>
+      </div>
+
+      <p class="note">Tip: Click "Say Sorry" to send floating hearts and a sweet typed message. Use this page to show her you care.</p>
+    </section>
+
+    <aside class="side">
+      <div class="romantic-box">
+        <div class="paper-heart" aria-hidden="true"></div>
+        <div class="tiny-heart" style="left:72%;top:18%">❤</div>
+        <div class="tiny-heart" style="left:24%;top:68%">❤</div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // ------- Simple typing effect -------
+    const msgs = [
+      "Am Sorry baccha...",
+      "Please mujhse baat kro.",
+      "I Love You.",
+      "I am here for you."
+    ];
+    const typeEl = document.getElementById('typewriter');
+    const cursor = document.getElementById('cursor');
+    let msgIndex = 0;
+
+    function typeMessage(i){
+      const text = msgs[i];
+      typeEl.textContent = '';
+      let k = 0;
+      cursor.style.opacity = 1;
+      const tInt = setInterval(()=>{
+        typeEl.textContent += text[k++] || '';
+        if(k>text.length){
+          clearInterval(tInt);
+          setTimeout(()=>{
+            // show next message or stop
+            msgIndex = (msgIndex + 1) % msgs.length;
+          },1200);
+        }
+      },42)
+    }
+
+    // ------- Heart particle generator -------
+    const heartsWrap = document.getElementById('hearts');
+    function createHeart(xPercent){
+      const h = document.createElement('span');
+      h.className = 'heart';
+      const startX = (xPercent !== undefined) ? xPercent : (20 + Math.random()*60);
+      h.style.left = startX + '%';
+      h.style.bottom = '-20px';
+      heartsWrap.appendChild(h);
+
+      const size = 12 + Math.random()*22;
+      h.style.width = size + 'px'; h.style.height = size + 'px';
+
+      const duration = 2800 + Math.random()*1800;
+      const endX = startX + (Math.random()*40 - 20);
+      const translateY = - (200 + Math.random()*200);
+      h.animate([
+        {transform: 'translate(0,0) scale(0.6)', opacity:0},
+        {transform: `translate(${(endX-startX)*2}px, ${translateY*0.45}px) scale(1)`, opacity:1, offset:0.35},
+        {transform: `translate(${(endX-startX)*1.2}px, ${translateY}px) scale(0.6)`, opacity:0}
+      ],{duration:duration, easing:'cubic-bezier(.22,.9,.32,1)'});
+
+      setTimeout(()=>{h.remove()}, duration+50);
+    }
+
+    // hook buttons
+    document.getElementById('sorryBtn').addEventListener('click', ()=>{
+      // start typing next message
+      typeMessage(msgIndex);
+      // create a small burst of hearts
+      for(let i=0;i<10;i++){
+        setTimeout(()=>createHeart(30 + Math.random()*40), i*90);
+      }
+      // gentle pulse on paper heart
+      document.querySelector('.paper-heart').animate([
+        {transform:'scale(1) rotate(-6deg)'},
+        {transform:'scale(1.05) rotate(-4deg)'},
+        {transform:'scale(1) rotate(-6deg)'}
+      ],{duration:900, easing:'ease-out'});
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      typeEl.textContent = '';
+      msgIndex = 0;
+      // clear remaining hearts
+      heartsWrap.innerHTML = '';
+    })
+
+    // initial subtle hearts loop to keep it alive
+    let idleInterval = setInterval(()=>{
+      createHeart(10 + Math.random()*80)
+    },2400);
+
+    // start with first short hint
+    setTimeout(()=>typeMessage(0),700);
+  </script>
+</body>
+</html>
